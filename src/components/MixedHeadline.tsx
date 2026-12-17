@@ -1,4 +1,4 @@
-import type { ReactNode, CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import { useReveal } from '../hooks/useReveal'
 
 /**

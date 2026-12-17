@@ -19,10 +19,10 @@ export function Hero() {
         {/* Left — headline + meta */}
         <div className="col-span-12 lg:col-span-7 lg:pr-8">
           <MixedHeadline
+            className="text-balance"
             parts={[
               { t: 'Cocina ', f: 'sans' },
-              { t: 'honesta', f: 'serif', c: '#C85A3D' },
-              { t: ',', f: 'sans' },
+              { t: 'honesta,', f: 'serif', c: '#C85A3D' },
               { t: ' raíces ', f: 'sans' },
               { t: 'vivas.', f: 'serif' },
             ]}

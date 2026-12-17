@@ -98,16 +98,16 @@ export function Reserve() {
             <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} />
 
             <Field label="Nombre" required>
-              <input name="name" required className={inputCls} placeholder="Jane Doe" />
+              <input name="name" autoComplete="given-name" required className={inputCls} placeholder="Jane Doe" />
             </Field>
             <Field label="Apellido" required>
-              <input name="lastname" required className={inputCls} placeholder="Herrera" />
+              <input name="lastname" autoComplete="family-name" required className={inputCls} placeholder="Herrera" />
             </Field>
             <Field label="Correo" required>
-              <input type="email" name="email" required className={inputCls} placeholder="jane@doe.com" />
+              <input type="email" name="email" autoComplete="email" required className={inputCls} placeholder="jane@doe.com" />
             </Field>
             <Field label="Teléfono" required>
-              <input name="phone" required className={inputCls} placeholder="+506 8888 0000" inputMode="tel" />
+              <input name="phone" autoComplete="tel" required className={inputCls} placeholder="+506 8888 0000" inputMode="tel" />
             </Field>
             <Field label="Fecha" required>
               <input type="date" name="date" required className={inputCls} />
@@ -161,7 +161,7 @@ export function Reserve() {
 
             <AnimatePresence>
               {state === 'success' && (
-                <motion.p
+                <motion.p role="status"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
@@ -171,7 +171,7 @@ export function Reserve() {
                 </motion.p>
               )}
               {state === 'error' && (
-                <motion.p
+                <motion.p role="alert"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}

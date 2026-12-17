@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { MagneticButton } from '../components/MagneticButton'
 
 const links = [
@@ -12,6 +12,20 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    closeButton.current?.focus()
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      menuButton.current?.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -65,6 +79,8 @@ export function Navbar() {
             <button
               onClick={() => setOpen(true)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/20 md:hidden"
+              ref={menuButton}
+              aria-expanded={open}
               aria-label="Abrir menú"
             >
               <span className="flex flex-col gap-1.5">
@@ -76,8 +92,8 @@ export function Navbar() {
         </nav>
       </header>
 
-      {/* Mobile overlay */}
       <div
+        ref={(panel) => { panel?.toggleAttribute('inert', !open) }}
         className={`fixed inset-0 z-[60] bg-ink text-bone transition-opacity duration-500 md:hidden ${
           open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
@@ -87,6 +103,7 @@ export function Navbar() {
           <button
             onClick={() => setOpen(false)}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-bone/30"
+            ref={closeButton}
             aria-label="Cerrar menú"
           >
             <span className="text-xl">×</span>

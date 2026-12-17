@@ -11,3 +11,4 @@ dist-ssr
 playwright-report
 test-results
 lighthouse-report
+*.tsbuildinfo
